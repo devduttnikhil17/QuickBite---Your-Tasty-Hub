@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite | Login & Signup</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff4d4d;
+            --gradient: linear-gradient(135deg, #ff4d4d, #ff6fae);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fff5f5, #ffe6ef);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* NAV */
+        nav {
+            padding: 20px 40px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        /* CENTER */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 420px;
+            background: #fff;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(255, 77, 77, .15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Decorative glow */
+        .card::before {
+            content: "";
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--gradient);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            opacity: .1;
+        }
+
+        /* HEADER */
+        .card h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: .9rem;
+            color: #777;
+            margin-bottom: 25px;
+        }
+
+        /* INPUTS */
+        .input-group {
+            margin-bottom: 18px;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #aaa;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px 12px 12px 40px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            transition: .3s;
+        }
+
+        .input-group input:focus {
+            border-color: #ff4d4d;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 77, 77, .15);
+        }
+
+        /* BUTTON */
+        .btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 30px;
+            background: var(--gradient);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 77, 77, .3);
+        }
+
+        /* TOGGLE TEXT */
+        .toggle {
+            text-align: center;
+            font-size: .85rem;
+            margin-top: 15px;
+        }
+
+        .toggle button {
+            background: none;
+            border: none;
+            color: #ff4d4d;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* FORM ANIMATION */
+        .form {
+            transition: .3s ease;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* LOADER */
+        #pageLoader {
+            position: fixed;
+            inset: 0;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #ffd1d1;
+            border-top: 5px solid #ff4d4d;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        a:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        footer {
+            background: #222;
+            color: #aaa;
+            padding: 40px 20px;
+            text-align: center;
+            font-size: .9rem;
+            border-top: 1px solid #333;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="pageLoader">
+        <div class="spinner"></div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-utensils"></i> QuickBite
+        </a>
+    </nav>
+
+    <main>
+        <div class="card">
+
+            <h1>QuickBite</h1>
+            <p class="subtitle" id="subtitle">
+                Welcome back! Login to continue
+            </p>
+
+            <!-- LOGIN -->
+            <form id="loginForm" class="form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email address" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+
+                <button class="btn">Login</button>
+
+                <div class="toggle">
+                    Don't have an account?
+                    <button type="button" onclick="toggleForm('signup')">
+                        Sign up
+                    </button>
+                </div>
+            </form>
+
+            <!-- SIGNUP -->
+            <form id="signupForm" class="form hidden">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" placeholder="Full name" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" placeholder="Email address" required>
+                </div>
+
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" placeholder="Password" required>
+                </div>
+
+                <button class="btn">Create Account</button>
+
+                <div class="toggle">
+                    Already have an account?
+                    <button type="button" onclick="toggleForm('login')">
+                        Login
+                    </button>
+                </div>
+            </form>
+
+        </div>
+    </main>
+
+    <footer>
+        © 2025 QuickBite. All rights reserved. <br>
+        Made with ❤️ by Devdutt Kumar Nikhil
+    </footer>
+
+    <script>
+
+        function toggleForm(type) {
+            const login = document.getElementById("loginForm");
+            const signup = document.getElementById("signupForm");
+            const subtitle = document.getElementById("subtitle");
+
+            if (type === "signup") {
+                login.classList.add("hidden");
+                signup.classList.remove("hidden");
+                subtitle.textContent = "Create your QuickBite account";
+            } else {
+                signup.classList.add("hidden");
+                login.classList.remove("hidden");
+                subtitle.textContent = "Welcome back! Login to continue";
+            }
+        }
+
+        window.addEventListener("load", () => {
+            setTimeout(() => {
+                document.getElementById("pageLoader").style.display = "none";
+            }, 400);
+        });
+
+        document.getElementById("loginForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            const btn = this.querySelector(".btn");
+            btn.innerHTML = "Logging in...";
+            btn.disabled = true;
+
+            setTimeout(() => {
+                localStorage.setItem("quickbite_user", "loggedin");
+                window.location.href = "index.html";
+            }, 1000);
+        });
+
+        window.addEventListener("DOMContentLoaded", () => {
+            const user = localStorage.getItem("quickbite_user");
+            const loginBtn = document.querySelector(".nav-btn");
+
+            if (user) {
+                loginBtn.textContent = "Logout";
+                loginBtn.onclick = function () {
+                    localStorage.removeItem("quickbite_user");
+                    location.reload();
+                };
+            }
+        });
+    </script>
+
+</body>
+
+</html>
