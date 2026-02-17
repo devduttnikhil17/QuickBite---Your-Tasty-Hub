@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickBite | Your Cart</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #ff4d4d;
+            --gradient: linear-gradient(135deg, #ff4d4d, #ff6fae);
+            --bg: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            background: #fff;
+            padding: 18px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, .05);
+        }
+
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: var(--gradient);
+            color: #fff;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: .75rem;
+        }
+
+        /* HEADER */
+        .header {
+            background: var(--gradient);
+            color: #fff;
+            padding: 60px 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+        }
+
+        /* LAYOUT */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        @media(max-width:900px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* CART ITEMS */
+        .cart-box {
+            background: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+            overflow: hidden;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .item-price {
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .qty-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .qty-btn {
+            background: var(--gradient);
+            border: none;
+            color: #fff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #dc3545;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        /* SUMMARY */
+        .summary {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+            height: fit-content;
+        }
+
+        .summary h2 {
+            margin-bottom: 20px;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #555;
+        }
+
+        .total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            border-top: 1px solid #ddd;
+            padding-top: 12px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: none;
+            border-radius: 30px;
+            background: var(--gradient);
+            color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 77, 77, .3);
+        }
+
+        .empty {
+            padding: 60px;
+            text-align: center;
+            color: #888;
+        }
+
+
+        .address-box {
+            margin-top: 30px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
+        }
+
+        .address-box h2 {
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            color: #333;
+        }
+
+        .address-box h2 i {
+            color: #ff4d4d;
+            margin-right: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: .9rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: .9rem;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #ff4d4d;
+            box-shadow: 0 0 0 3px rgba(255, 77, 77, .15);
+        }
+
+        .two-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media(max-width:600px) {
+            .two-col {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        a:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            padding: 60px 0 30px;
+            width: 100%;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .footer-links h4 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-links h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(to right, #ff4d4d, #ff6fae);
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links ul li a {
+            transition: all 0.3s ease;
+        }
+
+        .footer-links ul li a:hover {
+            color: #ff6fae;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            font-size: 0.9rem;
+            color: #aaa;
+        }
+
+
+        /* Page Loader */
+        #page-loader {
+            position: fixed;
+            inset: 0;
+            background: white;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #page-loader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        /* Loader box */
+        .loader-box {
+            text-align: center;
+        }
+
+        /* Food animation */
+        .food-track {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-bottom: 18px;
+        }
+
+        .food-track span {
+            font-size: 1.8rem;
+            opacity: 0;
+            animation: foodBounce 1.4s infinite;
+        }
+
+        .food-track span:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .food-track span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .food-track span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes foodBounce {
+            0% {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+
+            40% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            80% {
+                transform: translateY(-6px);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(10px);
+                opacity: 0;
+            }
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+        }
+
+        /* Logo text */
+        .loader-logo {
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            background: linear-gradient(to right, #ff4d4d, #ff6fae);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        /* Loading text */
+        .loader-text {
+            font-size: 0.9rem;
+            color: #777;
+            letter-spacing: 1px;
+        }
+
+        .food-track i {
+            color: #ff4d4d;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Page Loader -->
+    <div id="page-loader">
+        <div class="loader-box">
+            <div class="food-track">
+                <span><i class="fas fa-pizza-slice"></i></span>
+                <span><i class="fas fa-hamburger"></i></span>
+                <span><i class="fas fa-bowl-food"></i></span>
+            </div>
+            <div class="loader-logo"><i class="fas fa-utensils"></i> QuickBite</div>
+            <div class="loader-text">Loading...</div>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <i class="fas fa-utensils"></i> QuickBite
+        </a>
+    </nav>
+
+    <div class="header">
+        <h1>Your Cart</h1>
+        <p>Review your delicious selections</p>
+    </div>
+
+    <div class="container">
+
+        <div class="cart-box" id="cartItems"></div>
+
+        <!-- Delivery Address Section -->
+        <div class="address-box">
+            <h2><i class="fas fa-map-marker-alt"></i> Delivery Address</h2>
+
+            <form id="addressForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Mobile Number</label>
+                    <input type="tel" id="mobile" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Address Line</label>
+                    <input type="text" id="addressLine" required>
+                </div>
+
+                <div class="two-col">
+                    <div class="form-group">
+                        <label>City</label>
+                        <input type="text" id="city" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Postal Code</label>
+                        <input type="text" id="postal" required>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+
+        <div class="summary">
+            <h2>Order Summary</h2>
+            <div class="row">
+                <span>Subtotal</span>
+                <span id="subtotal">$0</span>
+            </div>
+            <div class="row">
+                <span>Delivery</span>
+                <span>Free</span>
+            </div>
+            <div class="row total">
+                <span>Total</span>
+                <span id="total">$0</span>
+            </div>
+            <button class="checkout-btn" onclick="goToPayment()">
+                Proceed to Checkout
+            </button>
+        </div>
+
+
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-about">
+                    <a href="#" class="footer-logo">
+                        <i class="fas fa-utensils"></i>
+                        QuickBite
+                    </a>
+                    <p>Delivering delicious food to your doorstep. Order from your favorite restaurants with just a few
+                        clicks.</p>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Restaurants</a></li>
+
+                        <li><a href="#">About Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Nucleus Mall, Lalpur (Ranchi)</li>
+                        <li><i class="fas fa-phone"></i> +91 1234567890</li>
+                        <li><i class="fas fa-envelope"></i> info@quickbite.com</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>© 2025 QuickBite. All rights reserved. <br>
+                    Made with ❤️ by Devdutt Kumar Nikhil</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+
+        function getCart() {
+            const data = JSON.parse(localStorage.getItem("cart"));
+            if (!data || !data.items) return [];
+            return data.items;
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem("cart", JSON.stringify(cart));
+        }
+
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById("cartItems");
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+            <div class="empty">
+                <i class="fas fa-shopping-cart fa-3x"></i>
+                <h3>Your cart is empty</h3>
+            </div>
+        `;
+                updateTotals();
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <img src="${item.image}">
+            <div class="item-info">
+                <div class="item-name">${item.name}</div>
+                <div class="item-price">$${item.price}</div>
+            </div>
+            <div class="qty-controls">
+                <button class="qty-btn" onclick="changeQty(${item.id},${item.qty - 1})">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" onclick="changeQty(${item.id},${item.qty + 1})">+</button>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${item.id})">
+                <i class="fas fa-trash"></i>
+            </button>
+        </div>
+    `).join("");
+
+            updateTotals();
+        }
+
+        function changeQty(id, qty) {
+            let cart = getCart();
+            const item = cart.find(i => i.id === id);
+            if (!item) return;
+
+            if (qty < 1) {
+                cart = cart.filter(i => i.id !== id);
+            } else {
+                item.qty = qty;
+            }
+
+            saveCart(cart);
+            renderCart();
+        }
+
+        function removeItem(id) {
+            let cart = getCart().filter(i => i.id !== id);
+            saveCart(cart);
+            renderCart();
+        }
+
+        function updateTotals() {
+            const cart = getCart();
+            const total = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+            document.getElementById("subtotal").textContent = "$" + total;
+            document.getElementById("total").textContent = "$" + total;
+        }
+
+        renderCart();
+
+
+
+
+        function goToPayment() {
+
+            const cartData = JSON.parse(localStorage.getItem("cart"));
+
+            if (!cartData || !cartData.items || cartData.items.length === 0) {
+                alert("Your cart is empty!");
+                return;
+            }
+
+            window.location.href = "payment.html";
+        }
+
+
+
+        window.addEventListener("load", () => {
+            const loader = document.getElementById("page-loader");
+            if (loader) {
+                loader.classList.add("hide");
+            }
+        });
+    </script>
+
+</body>
+
+</html>
