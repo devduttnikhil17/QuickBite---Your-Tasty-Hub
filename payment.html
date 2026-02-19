@@ -7,340 +7,9 @@
     <title>QuickBite | Payment & Checkout</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="CSS/payment.css">
 
-    <style>
-        :root {
-            --primary: #ff4d4d;
-            --gradient: linear-gradient(135deg, #ff4d4d, #ff6fae);
-            --bg: #f8f9fa;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', sans-serif;
-        }
-
-        body {
-            background: var(--bg);
-        }
-
-        /* NAVBAR */
-        .navbar {
-            background: #fff;
-            padding: 18px 40px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .05);
-        }
-
-        .logo {
-            font-size: 1.6rem;
-            font-weight: 700;
-            background: var(--gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-decoration: none;
-        }
-
-        /* HEADER */
-        .header {
-            background: var(--gradient);
-            color: #fff;
-            padding: 60px 40px;
-            text-align: center;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-        }
-
-        /* LAYOUT */
-        .container {
-            max-width: 1100px;
-            margin: 40px auto;
-            padding: 0 20px;
-            display: grid;
-            grid-template-columns: 2fr 1fr;
-            gap: 30px;
-        }
-
-        @media(max-width:900px) {
-            .container {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .card {
-            background: #fff;
-            padding: 25px;
-            border-radius: 15px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, .05);
-        }
-
-        /* PAYMENT OPTION */
-        .payment-option {
-            border: 2px solid transparent;
-            padding: 15px;
-            border-radius: 10px;
-            margin-bottom: 15px;
-            cursor: pointer;
-            transition: .3s;
-        }
-
-        .payment-option.active {
-            border-color: #ff4d4d;
-            box-shadow: 0 5px 15px rgba(255, 77, 77, .2);
-        }
-
-        .payment-option input {
-            margin-top: 10px;
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 6px;
-        }
-
-        /* SUMMARY */
-        .summary-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-        }
-
-        .total {
-            font-weight: 700;
-            font-size: 1.2rem;
-            border-top: 1px solid #ddd;
-            padding-top: 10px;
-        }
-
-        .btn {
-            width: 100%;
-            padding: 14px;
-            border: none;
-            border-radius: 30px;
-            background: var(--gradient);
-            color: #fff;
-            font-weight: 600;
-            cursor: pointer;
-            margin-top: 20px;
-            transition: .3s;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(255, 77, 77, .3);
-        }
-
-        /* POPUP */
-        .popup {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, .5);
-            display: none;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .popup-content {
-            background: #fff;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-        }
-
-        .spinner {
-            width: 40px;
-            height: 40px;
-            border: 4px solid #ffd1d1;
-            border-top: 4px solid #ff4d4d;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin: 0 auto 15px;
-        }
-
-        @keyframes spin {
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-
-        /* Page Loader */
-        #page-loader {
-            position: fixed;
-            inset: 0;
-            background: white;
-            z-index: 9999;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: opacity 0.6s ease, visibility 0.6s ease;
-        }
-
-        #page-loader.hide {
-            opacity: 0;
-            visibility: hidden;
-        }
-
-        /* Loader box */
-        .loader-box {
-            text-align: center;
-        }
-
-        /* Food animation */
-        .food-track {
-            display: flex;
-            justify-content: center;
-            gap: 14px;
-            margin-bottom: 18px;
-        }
-
-        .food-track span {
-            font-size: 1.8rem;
-            opacity: 0;
-            animation: foodBounce 1.4s infinite;
-        }
-
-        .food-track span:nth-child(1) {
-            animation-delay: 0s;
-        }
-
-        .food-track span:nth-child(2) {
-            animation-delay: 0.2s;
-        }
-
-        .food-track span:nth-child(3) {
-            animation-delay: 0.4s;
-        }
-
-        @keyframes foodBounce {
-            0% {
-                transform: translateY(10px);
-                opacity: 0;
-            }
-
-            40% {
-                transform: translateY(0);
-                opacity: 1;
-            }
-
-            80% {
-                transform: translateY(-6px);
-                opacity: 1;
-            }
-
-            100% {
-                transform: translateY(10px);
-                opacity: 0;
-            }
-        }
-
-        /* Logo text */
-        .loader-logo {
-            font-size: 1.8rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            background: linear-gradient(to right, #ff4d4d, #ff6fae);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            margin-bottom: 6px;
-        }
-
-        /* Loading text */
-        .loader-text {
-            font-size: 0.9rem;
-            color: #777;
-            letter-spacing: 1px;
-        }
-
-        .food-track i {
-            color: #ff4d4d;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        a:hover {
-            text-decoration: none;
-            color: inherit;
-        }
-
-        /* Footer */
-        footer {
-            background: #222;
-            color: white;
-            padding: 60px 0 30px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-logo {
-            font-size: 1.8rem;
-            font-weight: 700;
-            margin-bottom: 20px;
-            display: inline-block;
-        }
-
-        .footer-links h4 {
-            font-size: 1.2rem;
-            margin-bottom: 20px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-links h4::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 40px;
-            height: 2px;
-            background: linear-gradient(to right, #ff4d4d, #ff6fae);
-        }
-
-        .footer-links ul {
-            list-style: none;
-        }
-
-        .footer-links ul li {
-            margin-bottom: 10px;
-        }
-
-        .footer-links ul li a {
-            transition: all 0.3s ease;
-        }
-
-        .footer-links ul li a:hover {
-            color: #ff6fae;
-            padding-left: 5px;
-        }
-
-        .copyright {
-            text-align: center;
-            padding-top: 30px;
-            border-top: 1px solid #444;
-            font-size: 0.9rem;
-            color: #aaa;
-        }
-
-
-        .footer-container {
-            max-width: 1200px;
-            margin: auto;
-            padding: 0 20px;
-        }
-    </style>
+    
 </head>
 
 <body>
@@ -446,7 +115,9 @@
         <div class="popup-content">
             <i class="fas fa-check-circle" style="font-size:40px;color:green;"></i>
             <h3>Order Placed Successfully!</h3>
-            <button class="btn" onclick="goHome()">OK</button>
+            <button class="ok-btn" onclick="showBill()">OK</button>
+
+
         </div>
     </div>
 
@@ -500,88 +171,28 @@
             </div>
         </div>
     </footer>
-    <script>
 
-        let currentPayment = "cod";
+    <!-- Bill Modal -->
+<div id="billModal" class="bill-modal">
+  <div class="bill-content" id="billContent">
+    <h2>QuickBite Invoice</h2>
+    <div id="billDetails"></div>
+      <div class="bill-buttons">
+  <button class="download-btn" onclick="downloadBill()">Download Bill</button>
+  <button class="home-btn" onclick="goHome()">Go to Home</button>
+</div>
 
-        function selectPayment(method, el) {
-            currentPayment = method;
-            document.querySelectorAll(".payment-option")
-                .forEach(p => p.classList.remove("active"));
-            el.classList.add("active");
+  </div>
 
-            document.getElementById("upiField").style.display = method === "upi" ? "block" : "none";
-            document.getElementById("cardFields").style.display = method === "card" ? "block" : "none";
-        }
+</div>
 
-        /* CART LOAD */
-        function getCart() {
-            return JSON.parse(localStorage.getItem("cart")) || null;
-        }
 
-        function loadSummary() {
 
-            const cartData = getCart();
-            const container = document.getElementById("orderItems");
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-            if (!cartData || !cartData.items || cartData.items.length === 0) {
-                container.innerHTML = "<p>Your cart is empty</p>";
-                document.getElementById("subtotal").textContent = "$0";
-                document.getElementById("total").textContent = "$0";
-                return;
-            }
+    <script src="JavaScript/payment.js"></script>
+    <div id="pdfContainer" style="display:none;"></div>
 
-            container.innerHTML = "";
-            let subtotal = 0;
-
-            cartData.items.forEach(item => {
-                const itemTotal = item.price * item.qty;
-                subtotal += itemTotal;
-
-                container.innerHTML += `
-            <div class="summary-row">
-                <span>${item.name} × ${item.qty}</span>
-                <span>$${itemTotal}</span>
-            </div>
-        `;
-            });
-
-            document.getElementById("subtotal").textContent = "$" + subtotal;
-            document.getElementById("total").textContent = "$" + subtotal;
-        }
-
-        function placeOrder() {
-
-            const cartData = getCart();
-
-            if (!cartData || !cartData.items || cartData.items.length === 0) {
-                alert("Cart is empty!");
-                return;
-            }
-
-            document.getElementById("loadingPopup").style.display = "flex";
-
-            setTimeout(() => {
-                document.getElementById("loadingPopup").style.display = "none";
-                localStorage.removeItem("cart");
-                document.getElementById("successPopup").style.display = "flex";
-            }, 2500);
-        }
-
-        function goHome() {
-            window.location.href = "index.html";
-        }
-
-        loadSummary();
-
-        window.addEventListener('load', () => {
-            const loader = document.getElementById('page-loader');
-            setTimeout(() => {
-                loader.classList.add('hide');
-            }, 600);
-        });
-
-    </script>
 
 </body>
 
